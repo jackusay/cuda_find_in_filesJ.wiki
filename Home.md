@@ -101,7 +101,7 @@ change color for keyword
              if lpths:
                  rws, cls, lns = list(zip(*lpths))
 ```
-then `ltkns = {} #hack`
+then `ltkns = {} #hack` **may affect normal FiF function!!!**
 ```diff
 @@ -3677,10 +3819,21 @@ class Reporter:
          set_text_all(ed_,'\n'.join(body))

@@ -52,7 +52,7 @@ bpanel = Bpanel() #ok
 4-1. filepath - FiFJ needs filepath
 ![2024-09-24 01_19_42-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/4d6d64a9-d130-47a7-9f9a-deebfbf5e9c7)
 ![2024-09-24 01_27_28-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/b31ec6f7-83cc-456a-876b-fff6dff24c8a)  
-4-2. change color for keyword (optional???)
+4-2. ??? change color for keyword
 ![2024-09-24 01_25_50-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/ef7845ac-3110-4cd9-acd2-2c37d188d7e6)
 4-3. ???`ltkns = {} # otherwise too many mark?`
 ```diff

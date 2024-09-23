@@ -21,3 +21,14 @@ This plugin enhances the default "Find in Files" (FiF) functionality in CudaText
 
 ## Screenshot
 ![Search result panel](githubimg/screenshot.jpg)
+
+## architecture:
+1. use class Bpanel in bottom_panel.py
+2. insert button
+3. implement button's function
+4. store info in body(result's window)  
+  filepath  
+4-1. change color for keyword (optional???)
+5.
+  Q: How to add command in menu and Command Palette?
+  A: add in install.inf

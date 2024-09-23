@@ -80,10 +80,28 @@ bpanel = Bpanel() #ok
              Walker.stats[Walker.WKST_UFNS]  += 1
 ```
 5. set `bpanel.bottom_ed.attr(...)` as ed_.attr(...)  
-ex1-1:
+
+ex1:
 change color for keyword
-![2024-09-24 01_25_50-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/ef7845ac-3110-4cd9-acd2-2c37d188d7e6)
-ex1-2`ltkns = {} #hack`
+```diff
+@@ -3699,6 +3852,15 @@ class Reporter:
+                 else:                           # Report about searches
+                     rws, cls, lns   = list(zip(*marks))
+                     ed_.attr(app.MARKERS_ADD_MANY, x=cls, y=rws, len=lns, **MARK_FIND_STYLE)
++                    theme = app.app_proc(app.PROC_THEME_SYNTAX_DICT_GET, '')
++                    if theme and theme["LightBG5"]:
++                        if theme["LightBG5"]["color_back"]:
++                            color_back = theme["LightBG5"]["color_back"]
++                            color_ft = theme["LightBG5"]["color_font"]
++                    else:
++                        color_back = 0x00FF00
++                        #color_ft =
++                    bpanel.bottom_ed.attr(app.MARKERS_ADD_MANY, x=cls, y=rws, len=lns, color_font=color_ft, color_bg=color_back)
+
+             if lpths:
+                 rws, cls, lns = list(zip(*lpths))
+```
+then `ltkns = {} #hack`
 ```diff
 @@ -3677,10 +3819,21 @@ class Reporter:
          set_text_all(ed_,'\n'.join(body))
@@ -102,6 +120,8 @@ ex1-2`ltkns = {} #hack`
                  ltkns_a = {}
                  for rw, cl, ln, st in ltkns:
 ```
+ex2: ...  
+
 6. `bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )`
 ```diff
 @@ -3677,10 +3819,21 @@ class Reporter:

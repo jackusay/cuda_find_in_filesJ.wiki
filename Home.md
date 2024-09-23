@@ -5,7 +5,7 @@ This plugin enhances the default "Find in Files" (FiF) functionality in CudaText
 ## Key Features
 
 - **Result Display in Bottom Panel:**  
-  Search results are displayed in the bottom panel, similar to how it works in Notepad++ for quick and easy access.
+  Search results are displayed in the bottom panel.
 
 - **Additional Search Options:**
   - **Find in Current Tab** button:  

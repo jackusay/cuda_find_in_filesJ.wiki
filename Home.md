@@ -65,10 +65,25 @@ bpanel = Bpanel() #ok
                                  , cnt=kid.cnt)]
                      node2body(kid.subs, body, locs, 1+dpth)
 ```
-![2024-09-24 01_27_28-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/b31ec6f7-83cc-456a-876b-fff6dff24c8a)  
-4-2. ??? change color for keyword
+```diff
+@@ -3983,7 +4147,10 @@ class TabsWalker:
+             # Skip the tab?
+             if not       any(map(lambda cl:fnmatch(title, cl), incls)):   continue#for
+             if excls and any(map(lambda cl:fnmatch(title, cl), excls)):   continue#for
+-            path    = f'tab:{tab_id}/{title}'
++            if filename:
++                path    = f'tab:{tab_id}/{filename}'
++            else:
++                path    = f'tab:{tab_id}/{title}'
+
+             # Use!
+             Walker.stats[Walker.WKST_UFNS]  += 1
+```
+5. set `bpanel.bottom_ed.attr(...)` as ed_.attr(...)  
+ex1-1:
+change color for keyword
 ![2024-09-24 01_25_50-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/ef7845ac-3110-4cd9-acd2-2c37d188d7e6)
-4-3. ???`ltkns = {} # otherwise too many mark?`
+ex1-2`ltkns = {} #hack`
 ```diff
 @@ -3677,10 +3819,21 @@ class Reporter:
          set_text_all(ed_,'\n'.join(body))
@@ -87,7 +102,7 @@ bpanel = Bpanel() #ok
                  ltkns_a = {}
                  for rw, cl, ln, st in ltkns:
 ```
-5. `bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )`
+6. `bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )`
 ```diff
 @@ -3677,10 +3819,21 @@ class Reporter:
          set_text_all(ed_,'\n'.join(body))
@@ -95,6 +110,6 @@ bpanel = Bpanel() #ok
 
 +        bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )
 ```
-5.
+7.
   Q: How to add command in menu and Command Palette?
   A: add in install.inf

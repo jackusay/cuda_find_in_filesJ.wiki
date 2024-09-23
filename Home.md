@@ -120,7 +120,14 @@ then `ltkns = {} #hack` **may affect normal FiF function!!!**
                  ltkns_a = {}
                  for rw, cl, ln, st in ltkns:
 ```
-ex2: ...  
+
+ex2 without changing color: 
+```
+        if -1==-1 and app.app_api_version()>='1.0.310':# app 1.88.8 
+            if marks:
+                rws, cls, lns   = list(zip(*marks))
+                bpanel.bottom_ed.attr(app.MARKERS_ADD_MANY, x=cls, y=rws, len=lns, **MARK_FIND_STYLE)
+```
 
 6. `bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )`
 ```diff

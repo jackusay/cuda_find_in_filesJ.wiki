@@ -34,16 +34,53 @@ bpanel = Bpanel() #ok
     def on_start2(self, ed_self):               return bpanel.close_console()
 ```
 2. insert button
-![2024-09-24 01_30_33-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/08df00b3-e1b4-4627-8e41-ba039730297d)
+```diff
+@@ -1873,6 +1956,10 @@ class Fif4D:
+       ),in_case=d(tp='chbt' ,tid='di_menu'  ,x=reex_x+WRDW*1,w=WRDW     ,cap='&aA'      ,hint=case_hi               ,p='pt'                 # &a
+       ),in_word=d(tp='chbt' ,tid='di_menu'  ,x=reex_x+WRDW*2,w=WRDW     ,cap='"&w"'     ,hint=word_hi               ,p='pt'                 # &w
+       ),rp_cntx=d(tp='chbt' ,tid='di_menu'  ,x=cntx_x       ,w=CTXW     ,cap=m.cntx_ca(),hint=cntx_hi               ,p='pt'                 # &-
++      ),di_fict=d(tp='bttn' ,tid='di_menu'  ,x=cntx_x+WRDW*3,w=CTXW*1.55   ,cap='Find in Current Tab'  ,hint='ignore Files, Skip, From, Depth value'          ,p='pt'
++                    # Find All in Current Doc
++      ),di_fiat=d(tp='bttn' ,tid='di_menu'  ,x=cntx_x+WRDW*6,w=CTXW*1.55   ,cap='Find in All Tabs'  ,hint='ignore Files, Skip, From, Depth value'          ,p='pt'
++                    # Find All in All Opened Doc
+       ),di_i4o_=d(tp='bvel' ,y  = 3         ,x=i4op_x       ,r=-5-FNDW-5,h=bttn_h                       ,a='r>'     ,p='pt' ,props='1'
+       ),di_i4op=d(tp='labl' ,tid='di_menu'  ,x=i4op_x+4     ,r=-5-FNDW-9,cap=m.i4op_ca(),hint=i4op_hi   ,a='r>'     ,p='pt'
+       ),di_find=d(tp='bttn' ,tid='di_menu'  ,x=-5-FNDW      ,r=-5       ,cap=find_ca    ,hint=find_hi   ,a='>>'     ,p='pt' ,def_bt=True    # &d Enter
+```
 3. implement button's function
 4. store info in variable `body`  
-  FiFJ needs filepath
+4-1. filepath - FiFJ needs filepath
 ![2024-09-24 01_19_42-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/4d6d64a9-d130-47a7-9f9a-deebfbf5e9c7)
-![2024-09-24 01_27_28-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/b31ec6f7-83cc-456a-876b-fff6dff24c8a)
-4-1. change color for keyword (optional???)
+![2024-09-24 01_27_28-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/b31ec6f7-83cc-456a-876b-fff6dff24c8a)  
+4-2. change color for keyword (optional???)
 ![2024-09-24 01_25_50-MINGW64__c_Users_eight_Downloads_app note_cudatext-windows-i386-1 188 0 0_py_cud](https://github.com/user-attachments/assets/ef7845ac-3110-4cd9-acd2-2c37d188d7e6)
-4-2. ???ltkns = {} # otherwise too many mark?
-5. bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )
+4-3. ???`ltkns = {} # otherwise too many mark?`
+```diff
+@@ -3677,10 +3819,21 @@ class Reporter:
+         set_text_all(ed_,'\n'.join(body))
+         ed_.set_prop(app.PROP_RO         ,True)
+
++        #body show result without syntax
++        #logx(f"body: {body}")
++        bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )
++
+         pass;                  #log("?? marks")
+         if -1==-1 and app.app_api_version()>='1.0.310':# app 1.88.8
++            ltkns = {} # otherwise too many mark?
+             if ltkns:
+                 ltkns   = merge_markers(ltkns, marks, MARK_FIND_STYLE)
+                 ltkns_s = {}
+                 ltkns_a = {}
+                 for rw, cl, ln, st in ltkns:
+```
+5. `bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )`
+```diff
+@@ -3677,10 +3819,21 @@ class Reporter:
+         set_text_all(ed_,'\n'.join(body))
+         ed_.set_prop(app.PROP_RO         ,True)
+
++        bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )
+```
 5.
   Q: How to add command in menu and Command Palette?
   A: add in install.inf

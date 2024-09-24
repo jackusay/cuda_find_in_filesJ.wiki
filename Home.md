@@ -79,7 +79,7 @@ bpanel = Bpanel() #ok
              # Use!
              Walker.stats[Walker.WKST_UFNS]  += 1
 ```
-5. Set bottom panel's editor's attr. Set `bpanel.bottom_ed.attr(...)` as ed_.attr(...)  
+5. change bottom panel's keyword style. Set `bpanel.bottom_ed.attr(...)` as ed_.attr(...)  
 
 ex1:
 change color for keyword

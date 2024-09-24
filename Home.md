@@ -102,6 +102,9 @@ change color for keyword
                  rws, cls, lns = list(zip(*lpths))
 ```
 then `ltkns = {} #hack` **may affect normal FiF function!!!**
+
+`ltkns` has a lot of marks, but FiFJ only needs keyword's mark.
+
 ```diff
 @@ -3677,10 +3819,21 @@ class Reporter:
          set_text_all(ed_,'\n'.join(body))

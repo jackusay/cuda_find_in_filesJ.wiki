@@ -79,7 +79,7 @@ bpanel = Bpanel() #ok
              # Use!
              Walker.stats[Walker.WKST_UFNS]  += 1
 ```
-5. set `bpanel.bottom_ed.attr(...)` as ed_.attr(...)  
+5. Set bottom panel's editor's attr. Set `bpanel.bottom_ed.attr(...)` as ed_.attr(...)  
 
 ex1:
 change color for keyword
@@ -125,14 +125,14 @@ then `ltkns = {} #hack` **may affect normal FiF function!!!**
 ```
 
 ex2: without changing color 
-```
+```py
         if -1==-1 and app.app_api_version()>='1.0.310':# app 1.88.8 
             if marks:
                 rws, cls, lns   = list(zip(*marks))
                 bpanel.bottom_ed.attr(app.MARKERS_ADD_MANY, x=cls, y=rws, len=lns, **MARK_FIND_STYLE)
 ```
 
-6. `bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )`
+6. insert content into bottom panel. `bpanel.bottom_ed.insert( 0, 0, '\n'.join(body) + "\n" )`
 ```diff
 @@ -3677,10 +3819,21 @@ class Reporter:
          set_text_all(ed_,'\n'.join(body))

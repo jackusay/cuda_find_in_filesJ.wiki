@@ -121,7 +121,7 @@ then `ltkns = {} #hack` **may affect normal FiF function!!!**
                  for rw, cl, ln, st in ltkns:
 ```
 
-ex2 without changing color: 
+ex2: without changing color 
 ```
         if -1==-1 and app.app_api_version()>='1.0.310':# app 1.88.8 
             if marks:
